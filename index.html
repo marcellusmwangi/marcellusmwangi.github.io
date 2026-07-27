@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marcellus Mwangi — Business Analytics &amp; AI</title>
+<meta name="description" content="Marcellus Mwangi — MS Business Analytics &amp; Artificial Intelligence, Johns Hopkins Carey Business School. Predictive analytics, NLP, optimization, and dashboards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E7E9EC;
+  --card:#F3F4F6;
+  --ink:#131C26;
+  --ink-soft:#54626E;
+  --line:#C3C8CE;
+  --deep:#2E2A5B;
+  --cool:#1F5E77;
+  --amber:#E0A22B;
+  --hot:#C23B22;
+  --scale:linear-gradient(180deg,#2E2A5B 0%,#1F5E77 34%,#E0A22B 72%,#C23B22 100%);
+  --scale-h:linear-gradient(90deg,#2E2A5B 0%,#1F5E77 34%,#E0A22B 72%,#C23B22 100%);
+  --rail:120px;
+  --pad:clamp(1.25rem,5vw,4rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:"Newsreader",Georgia,serif;
+  font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.disp{font-family:"Archivo",Helvetica,Arial,sans-serif;font-variation-settings:"wdth" 112;font-weight:800;line-height:.94;letter-spacing:-.015em}
+
+/* ---------- thermal rail (signature) ---------- */
+.rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail);z-index:40;pointer-events:none;display:none}
+.rail-bar{position:absolute;left:52px;top:11vh;bottom:11vh;width:4px;background:var(--scale);border-radius:2px}
+.rail-mask{position:absolute;left:0;right:0;bottom:0;top:0;background:var(--paper);opacity:.82;border-radius:2px;transition:top .12s linear}
+.rail-tick{position:absolute;left:38px;width:32px;height:1px;background:var(--ink);transition:top .12s linear}
+.rail-tick::after{content:"";position:absolute;right:-4px;top:-3.5px;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.rail-label{position:absolute;left:52px;transform-origin:0 0;transform:rotate(-90deg) translate(-100%,-14px);white-space:nowrap;color:var(--ink-soft);transition:top .12s linear}
+.rail-cap{position:absolute;left:44px;color:var(--ink-soft);font-size:.6rem}
+.rail-cap.top{top:calc(11vh - 22px)}
+.rail-cap.bot{bottom:calc(11vh - 24px)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:flex-end;gap:1.5rem;
+  padding:1rem var(--pad);background:color-mix(in srgb,var(--paper) 86%,transparent);
+  backdrop-filter:blur(9px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.stuck{border-bottom-color:var(--line)}
+.nav a{text-decoration:none;color:var(--ink-soft);transition:color .2s}
+.nav a:hover,.nav a:focus-visible{color:var(--hot)}
+
+/* ---------- shell ---------- */
+.shell{padding-left:0;max-width:1180px;margin:0 auto}
+.wrap{padding:0 var(--pad)}
+section{padding:clamp(3.5rem,9vw,7rem) 0;scroll-margin-top:70px}
+.sec-head{display:flex;align-items:baseline;gap:1rem;border-top:1px solid var(--line);padding-top:.9rem;margin-bottom:2.6rem}
+.sec-head .num{color:var(--hot)}
+.sec-head h2{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 100;font-weight:700;font-size:1.05rem;letter-spacing:.02em;text-transform:uppercase}
+.sec-head .aside{margin-left:auto;color:var(--ink-soft);display:none}
+
+/* ---------- hero ---------- */
+.hero{padding-top:clamp(5.5rem,14vh,9rem);padding-bottom:clamp(2rem,5vw,3.5rem)}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:end}
+.hero .eyebrow{color:var(--ink-soft);margin-bottom:1.5rem}
+.hero .eyebrow .dot{color:var(--hot)}
+.hero h1{font-size:clamp(2.7rem,8vw,6rem);margin-bottom:1.3rem}
+.hero h1 .l2{display:block;color:var(--cool)}
+.hero .thesis{font-size:clamp(1.05rem,1.9vw,1.3rem);max-width:32ch;line-height:1.5}
+.hero .thesis em{font-style:italic;color:var(--hot)}
+.portrait{position:relative}
+.portrait img{width:100%;height:clamp(330px,52vh,520px);object-fit:cover;object-position:63% 38%;
+  border-radius:3px;filter:saturate(.92) contrast(1.03)}
+.portrait::after{content:"";position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--scale-h);border-radius:0 0 3px 3px}
+.portrait .cap{display:block;color:var(--ink-soft);margin-top:.85rem;line-height:1.6}
+
+/* thermal scale strip */
+.strip{margin-top:clamp(2.6rem,6vw,4rem)}
+.strip-bar{height:8px;border-radius:4px;background:var(--scale-h)}
+.strip-ticks{display:grid;grid-template-columns:repeat(3,1fr)}
+.strip-ticks div{border-left:1px solid var(--line);padding:.7rem 0 0 .7rem}
+.strip-ticks div:first-child{border-left:none;padding-left:0}
+.strip-ticks .k{display:block;font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 100;font-weight:700;font-size:.95rem}
+.strip-ticks .v{display:block;color:var(--ink-soft);font-size:.92rem;line-height:1.45;margin-top:.15rem}
+
+/* ---------- about ---------- */
+.about-body{max-width:70ch}
+.about-body p{font-size:1.08rem;margin-bottom:1.15rem}
+.about-body p:last-child{margin-bottom:0}
+.about-body .lede{font-size:1.2rem;line-height:1.55}
+
+/* ---------- experience ---------- */
+.job{display:grid;grid-template-columns:150px 1fr;gap:2rem;padding:2rem 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:none;padding-top:0}
+.job .when{color:var(--ink-soft);padding-top:.35rem}
+.job .when .where{display:block;margin-top:.45rem;letter-spacing:.08em}
+.job h3{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 106;font-weight:700;font-size:1.32rem;line-height:1.2}
+.job .org{color:var(--cool);font-weight:600;margin-bottom:.85rem;font-size:1rem;font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 100}
+.job ul{list-style:none}
+.job li{position:relative;padding-left:1.15rem;margin-bottom:.6rem}
+.job li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:1px;background:var(--hot)}
+
+/* ---------- dashboards ---------- */
+.viz-intro{max-width:62ch;color:var(--ink-soft);margin-bottom:1.6rem}
+.viz-frame{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:.75rem;overflow:hidden}
+.viz-bar{display:flex;align-items:center;gap:.55rem;color:var(--ink-soft);padding:.15rem .35rem .75rem}
+.viz-bar .swatch{width:9px;height:9px;border-radius:2px;background:var(--amber);flex:none}
+.viz-bar .out{margin-left:auto;text-decoration:none;color:var(--hot)}
+.viz-bar .out:hover,.viz-bar .out:focus-visible{text-decoration:underline}
+.tableauPlaceholder{width:100%}
+
+/* ---------- projects ---------- */
+.proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:1.6rem;display:flex;flex-direction:column;
+  transition:transform .25s cubic-bezier(.2,.7,.3,1),box-shadow .25s,border-color .25s}
+.proj:hover{transform:translateY(-3px);box-shadow:0 12px 30px -18px rgba(19,28,38,.5);border-color:#A8B0B8}
+.readout{display:flex;align-items:center;gap:.6rem;padding-bottom:.9rem;margin-bottom:1rem;border-bottom:1px dashed var(--line);color:var(--ink-soft)}
+.readout .swatch{width:9px;height:9px;border-radius:2px;flex:none}
+.proj h3{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 104;font-weight:700;font-size:1.2rem;line-height:1.22;margin-bottom:.55rem}
+.proj p{color:var(--ink-soft);font-size:.99rem;line-height:1.55;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.1rem}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:.63rem;letter-spacing:.09em;text-transform:uppercase;
+  border:1px solid var(--line);border-radius:2px;padding:.24rem .48rem;color:var(--ink-soft)}
+.proj-link{display:inline-flex;align-items:center;gap:.4rem;margin-top:1rem;text-decoration:none;color:var(--hot);
+  border-bottom:1px solid transparent;align-self:flex-start;transition:border-color .2s}
+.proj-link:hover,.proj-link:focus-visible{border-bottom-color:var(--hot)}
+
+/* ---------- toolkit ---------- */
+.kit{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.kit-col h4{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--hot);font-weight:600;padding-bottom:.6rem;margin-bottom:.8rem;border-bottom:1px solid var(--line)}
+.kit-col ul{list-style:none}
+.kit-col li{font-size:.97rem;padding:.22rem 0;color:var(--ink-soft)}
+
+/* ---------- education ---------- */
+.edu{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+.edu-item{border-left:3px solid var(--cool);padding-left:1.1rem}
+.edu-item:nth-child(2){border-left-color:var(--amber)}
+.edu-item h3{font-family:"Archivo",sans-serif;font-variation-settings:"wdth" 104;font-weight:700;font-size:1.16rem;line-height:1.24;margin-bottom:.3rem}
+.edu-item .meta{color:var(--ink-soft);margin-top:.5rem;display:block}
+.edu-item .honors{color:var(--ink-soft);font-size:.95rem;margin-top:.55rem;font-style:italic}
+
+/* ---------- contact ---------- */
+.contact{border-top:1px solid var(--line)}
+.contact h2{font-size:clamp(2.2rem,7vw,4.6rem);margin-bottom:1.2rem}
+.contact .lead{max-width:44ch;color:var(--ink-soft);font-size:1.1rem;margin-bottom:2.4rem}
+.links{display:flex;flex-wrap:wrap;gap:.6rem}
+.links a{text-decoration:none;border:1px solid var(--ink);border-radius:2px;padding:.62rem 1.05rem;
+  font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.11em;text-transform:uppercase;
+  transition:background .2s,color .2s}
+.links a:hover,.links a:focus-visible{background:var(--ink);color:var(--paper)}
+.links a.primary{background:var(--hot);border-color:var(--hot);color:var(--paper)}
+.links a.primary:hover,.links a.primary:focus-visible{background:var(--ink);border-color:var(--ink)}
+footer{padding:2.2rem 0 3rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;color:var(--ink-soft)}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+
+@media (min-width:1080px){ .rail{display:block} .shell{padding-left:var(--rail)} .sec-head .aside{display:block} }
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;align-items:start}
+  .portrait{order:-1;margin-bottom:1.75rem}
+  .portrait img{height:clamp(260px,42vh,380px)}
+  .proj-grid{grid-template-columns:1fr}
+  .kit{grid-template-columns:repeat(2,1fr)}
+  .edu{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .job{grid-template-columns:1fr;gap:.9rem}
+  .job .when{padding-top:0}
+  .strip-ticks{grid-template-columns:1fr}
+  .strip-ticks div{border-left:none;border-top:1px solid var(--line);padding:.55rem 0}
+  .strip-ticks div:first-child{border-top:none}
+  .nav{gap:1rem}
+  .nav a[data-opt]{display:none}
+  .viz-frame{padding:.4rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .proj,.rail-mask,.rail-tick,.rail-label{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="rail" aria-hidden="true">
+  <span class="rail-cap top mono">Top</span>
+  <div class="rail-bar"><div class="rail-mask" id="railMask"></div></div>
+  <div class="rail-tick" id="railTick" style="top:11vh"></div>
+  <span class="rail-label mono" id="railLabel" style="top:11vh">Intro</span>
+  <span class="rail-cap bot mono">End</span>
+</div>
+
+<nav class="nav" id="nav">
+  <a href="#about" class="mono">About</a>
+  <a href="#work" class="mono">Work</a>
+  <a href="#dashboards" class="mono">Dashboards</a>
+  <a href="#projects" class="mono">Projects</a>
+  <a href="#toolkit" class="mono" data-opt>Toolkit</a>
+  <a href="#education" class="mono" data-opt>Education</a>
+  <a href="#contact" class="mono">Contact</a>
+</nav>
+
+<div class="shell">
+<div class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero" id="intro">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow mono">Washington, DC <span class="dot">•</span> Business Analytics &amp; AI <span class="dot">•</span> Open to analyst roles</p>
+        <h1 class="disp">Marcellus<span class="l2">Mwangi</span></h1>
+        <p class="thesis">I work on the stretch between a messy measurement and a decision someone can actually <em>act on</em>.</p>
+      </div>
+      <figure class="portrait">
+        <img src="marcellus.jpg" alt="Marcellus Mwangi at the Johns Hopkins Carey Business School.">
+        <figcaption class="cap mono">Johns Hopkins Carey Business School · Washington, DC</figcaption>
+      </figure>
+    </div>
+
+    <div class="strip">
+      <div class="strip-bar"></div>
+      <div class="strip-ticks">
+        <div><span class="k">Measure</span><span class="v">Landsat thermal imagery, sensor networks, 10,000+ document corpora, ridership logs.</span></div>
+        <div><span class="k">Model</span><span class="v">Bayesian neural nets, gradient boosting, NLP pipelines, stochastic optimization.</span></div>
+        <div><span class="k">Decide</span><span class="v">Dashboards, briefings, and recommendations built for people who don't read code.</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= ABOUT ================= -->
+  <section id="about">
+    <div class="sec-head rv"><span class="num mono">01</span><h2>About</h2></div>
+    <div class="about-body rv">
+      <p class="lede">As a Master of Science graduate in Business Analytics and Artificial Intelligence from the Johns Hopkins Carey Business School, I specialize in bridging advanced technical modeling with strategic business execution. Building on a foundation in Data Science and Economics, I leverage predictive analytics, Natural Language Processing, and AI-assisted automation to extract actionable intelligence from complex datasets.</p>
+      <p>My experience spans the full data lifecycle, from engineering NLP-driven trend detection pipelines and geospatial data visualizations to prototyping secure, AI-integrated platforms. Whether acting as the AI Insights and Speaker Officer for the JHU AI Club or tackling complex datasets, my core focus remains consistent: translating rigorous analysis into practical, scalable solutions that drive data-informed decision-making.</p>
+    </div>
+  </section>
+
+  <!-- ================= WORK ================= -->
+  <section id="work">
+    <div class="sec-head rv"><span class="num mono">02</span><h2>Experience</h2></div>
+
+    <article class="job rv">
+      <div class="when mono">Mar — May 2026<span class="where">Washington, DC</span></div>
+      <div>
+        <h3>Sponsored Business Consultant</h3>
+        <p class="org">AARP</p>
+        <ul>
+          <li>Automated data transformation pipelines that cut script execution time by roughly 80%, replacing manual handling across a corpus of 10,000+ documents.</li>
+          <li>Built and maintained interactive dashboards on three months of competitive engagement data, giving executive stakeholders a clearer read on where performance was moving.</li>
+          <li>Presented findings and product recommendations directly to AARP executives to support strategy decisions.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job rv">
+      <div class="when mono">Mar 2023 — May 2025<span class="where">Baltimore, MD</span></div>
+      <div>
+        <h3>Quantitative Reasoning Center Tutor</h3>
+        <p class="org">Goucher College</p>
+        <ul>
+          <li>Tutored 20+ students one-on-one on quantitative reasoning and problem solving, at least two students a week across two academic years.</li>
+          <li>Led seminars on applying regression and other statistical methods to real datasets in Python and Excel.</li>
+          <li>Adapted course material and supported lecturers delivering new coursework.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job rv">
+      <div class="when mono">Jun — Jul 2024<span class="where">Baltimore, MD</span></div>
+      <div>
+        <h3>Summer Research Assistant</h3>
+        <p class="org">Goucher College</p>
+        <ul>
+          <li>Used daily Landsat satellite data to measure land surface temperature across Baltimore, paired with a community sensor network for an urban heat island study.</li>
+          <li>Built a machine learning pipeline combining sensor and satellite measurements to predict land surface temperature, reaching a mean absolute error of 1.76&nbsp;°F.</li>
+          <li>Presented the Bayesian neural network results to an audience of 50+ researchers at the Landmark Summer Research Symposium.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job rv">
+      <div class="when mono">Aug — Dec 2024<span class="where">Baltimore, MD</span></div>
+      <div>
+        <h3>Interconnect Advisor</h3>
+        <p class="org">Goucher College</p>
+        <ul>
+          <li>Mentored 30 incoming international students through their first semester in the US, from campus logistics to cultural adjustment.</li>
+          <li>Helped stand up a peer mentoring program for 30+ students during orientation week.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="job rv">
+      <div class="when mono">Sep 2025 — May 2026<span class="where">Washington, DC</span></div>
+      <div>
+        <h3>AI Insights &amp; Speaker Officer</h3>
+        <p class="org">Johns Hopkins AI Club</p>
+        <ul>
+          <li>Sourced industry and academic speakers, and delivered bi-monthly briefings on AI developments to 100+ members.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= DASHBOARDS ================= -->
+  <section id="dashboards">
+    <div class="sec-head rv">
+      <span class="num mono">03</span><h2>Live Dashboard</h2>
+      <span class="aside mono">Interactive · Tableau Public</span>
+    </div>
+    <p class="viz-intro rv">NYC Citi Bike, 2023. Filter, drill in, and move between tabs directly below — this is the live workbook, not a screenshot.</p>
+    <div class="viz-frame rv">
+      <div class="viz-bar mono">
+        <span class="swatch"></span>NYC Citi Bike 2023 Analysis
+        <a class="out" href="https://public.tableau.com/app/profile/marcellus.mwangi1512/vizzes" target="_blank" rel="noopener">Open full screen →</a>
+      </div>
+      <div class='tableauPlaceholder' id='viz1785184006947' style='position: relative'>
+        <noscript><a href='https://public.tableau.com/app/profile/marcellus.mwangi1512/vizzes'><img alt='NYC Citi Bike 2023 Analysis — Home Dashboard' src='https://public.tableau.com/static/images/NY/NYCCitibike2023Analysis/HomeDashboard/1_rss.png' style='border: none' /></a></noscript>
+        <object class='tableauViz' style='display:none;'>
+          <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' />
+          <param name='embed_code_version' value='3' />
+          <param name='site_root' value='' />
+          <param name='name' value='NYCCitibike2023Analysis&#47;HomeDashboard' />
+          <param name='tabs' value='no' />
+          <param name='toolbar' value='yes' />
+          <param name='static_image' value='https://public.tableau.com/static/images/NY/NYCCitibike2023Analysis/HomeDashboard/1.png' />
+          <param name='animate_transition' value='yes' />
+          <param name='display_static_image' value='yes' />
+          <param name='display_spinner' value='yes' />
+          <param name='display_overlay' value='yes' />
+          <param name='display_count' value='yes' />
+          <param name='language' value='en-US' />
+        </object>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROJECTS ================= -->
+  <section id="projects">
+    <div class="sec-head rv"><span class="num mono">04</span><h2>Selected Projects</h2></div>
+    <div class="proj-grid">
+
+      <article class="proj rv">
+        <div class="readout mono"><span class="swatch" style="background:var(--deep)"></span>50-unit complex · Nairobi</div>
+        <h3>Stochastic Battery Dispatch Optimization</h3>
+        <p>A multi-period stochastic optimization model for microgrid resilience at a 50-unit apartment complex, built in Gurobi. It weighs three probability-weighted outage scenarios across eight time blocks, trading BloombergNEF asset degradation costs against the blackout penalties owed to tenants under their service agreements.</p>
+        <div class="tags"><span class="tag">Gurobi</span><span class="tag">Python</span><span class="tag">Stochastic MILP</span><span class="tag">Energy</span></div>
+      </article>
+
+      <article class="proj rv">
+        <div class="readout mono"><span class="swatch" style="background:var(--cool)"></span>2.4% demographic parity gap</div>
+        <h3>Credit Card Approval Classifier</h3>
+        <p>An XGBoost model automating credit approval decisions, built as a responsible-AI exercise. Bias mitigation brought the demographic parity gap to 2.4%, and SHAP and LIME were used to keep individual decisions explainable to a reviewer rather than opaque.</p>
+        <div class="tags"><span class="tag">XGBoost</span><span class="tag">SHAP / LIME</span><span class="tag">Fairness</span><span class="tag">Python</span></div>
+      </article>
+
+      <article class="proj rv">
+        <div class="readout mono"><span class="swatch" style="background:var(--amber)"></span>Interactive · Tableau</div>
+        <h3>Citi Bike Ridership &amp; Urban Mobility</h3>
+        <p>Interactive Tableau dashboards mapping rider demographics against geographic demand across a full year of NYC trip data, designed so a non-technical reader can find the pattern without being walked through the statistics first.</p>
+        <div class="tags"><span class="tag">Tableau</span><span class="tag">Geospatial</span><span class="tag">Dashboards</span></div>
+        <a class="proj-link mono" href="#dashboards">Explore it live above ↑</a>
+      </article>
+
+      <article class="proj rv">
+        <div class="readout mono"><span class="swatch" style="background:var(--hot)"></span>MAE 1.76 °F</div>
+        <h3>Urban Heat Island Prediction, Baltimore</h3>
+        <p>A Bayesian neural network predicting land surface temperature across Baltimore, trained on Landsat spacecraft measurements fused with a ground-level community sensor network. Presented at the Landmark Summer Research Symposium.</p>
+        <div class="tags"><span class="tag">Bayesian NN</span><span class="tag">Landsat</span><span class="tag">Python</span><span class="tag">Climate</span></div>
+      </article>
+
+      <article class="proj rv">
+        <div class="readout mono"><span class="swatch" style="background:var(--cool)"></span>5+ models compared</div>
+        <h3>Road Accident Severity Predictor</h3>
+        <p>Built and benchmarked five-plus machine learning models in Python to predict accident severity from traffic conditions, weather, and location — comparing them on accuracy against the cost of a wrong call in each direction.</p>
+        <div class="tags"><span class="tag">Scikit-learn</span><span class="tag">Classification</span><span class="tag">Python</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ================= TOOLKIT ================= -->
+  <section id="toolkit">
+    <div class="sec-head rv"><span class="num mono">05</span><h2>Toolkit</h2></div>
+    <div class="kit rv">
+      <div class="kit-col"><h4>Programming</h4><ul><li>Python</li><li>SQL</li><li>R</li><li>Java</li><li>Stata</li></ul></div>
+      <div class="kit-col"><h4>Libraries</h4><ul><li>Pandas</li><li>Scikit-learn</li><li>TensorFlow</li><li>Gurobipy</li><li>H2O AutoML</li><li>Seaborn</li></ul></div>
+      <div class="kit-col"><h4>Analysis</h4><ul><li>Regression</li><li>Classification</li><li>Clustering</li><li>Time series</li><li>Neural networks</li><li>Optimization</li></ul></div>
+      <div class="kit-col"><h4>Platforms</h4><ul><li>Tableau</li><li>Power BI</li><li>AWS</li><li>AnyLogic</li><li>Excel</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION ================= -->
+  <section id="education">
+    <div class="sec-head rv"><span class="num mono">06</span><h2>Education &amp; Languages</h2></div>
+    <div class="edu rv">
+      <div class="edu-item">
+        <h3>Johns Hopkins Carey Business School</h3>
+        <p>MS, Business Analytics and Artificial Intelligence</p>
+        <span class="meta mono">May 2026 · Washington, DC</span>
+      </div>
+      <div class="edu-item">
+        <h3>Goucher College</h3>
+        <p>BA, Economics &amp; Data Science</p>
+        <span class="meta mono">May 2025 · Baltimore, MD</span>
+        <p class="honors">Magna Cum Laude · Marian Torrey Prize in Data Science · ODE International Economics Honor Society</p>
+      </div>
+    </div>
+    <div class="kit rv" style="margin-top:2.4rem">
+      <div class="kit-col"><h4>Languages</h4><ul><li>English</li><li>Swahili — bilingual fluency</li><li>Spanish — conversational</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="contact">
+    <h2 class="disp rv">Let's talk.</h2>
+    <p class="lead rv">Currently in Washington, DC and looking for analyst work in data, business intelligence, and benefits analytics. The fastest way to reach me is email.</p>
+    <div class="links rv">
+      <a class="primary" href="mailto:marcellusgithua@gmail.com">marcellusgithua@gmail.com</a>
+      <a href="https://www.linkedin.com/in/marcellus-mwangi/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/darkmastercello" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://public.tableau.com/app/profile/marcellus.mwangi1512/vizzes" target="_blank" rel="noopener">Tableau Public</a>
+    </div>
+    <footer>
+      <span class="mono">Marcellus Githua Mwangi</span>
+      <span class="mono">Washington, DC</span>
+    </footer>
+  </section>
+
+</div>
+</div>
+
+<script>
+/* ---------- Tableau embed (responsive) ---------- */
+(function(){
+  var divElement = document.getElementById('viz1785184006947');
+  if (!divElement) return;
+  var vizElement = divElement.getElementsByTagName('object')[0];
+
+  function sizeViz(){
+    var w = divElement.offsetWidth;
+    if (w > 800){ vizElement.style.width = '100%'; vizElement.style.height = '827px'; }
+    else if (w > 500){ vizElement.style.width = '100%'; vizElement.style.height = '800px'; }
+    else { vizElement.style.width = '100%'; vizElement.style.height = '727px'; }
+  }
+  sizeViz();
+
+  var scriptElement = document.createElement('script');
+  scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+  vizElement.parentNode.insertBefore(scriptElement, vizElement);
+
+  var t;
+  window.addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(sizeViz, 200); });
+})();
+
+/* ---------- reveal + thermal rail ---------- */
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var items = document.querySelectorAll('.rv');
+  if (reduce || !('IntersectionObserver' in window)) {
+    items.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
+    items.forEach(function(el){ io.observe(el); });
+  }
+
+  var mask  = document.getElementById('railMask'),
+      tick  = document.getElementById('railTick'),
+      label = document.getElementById('railLabel'),
+      nav   = document.getElementById('nav');
+
+  var names = [
+    ['intro','Intro'], ['about','About'], ['work','Experience'], ['dashboards','Dashboard'],
+    ['projects','Projects'], ['toolkit','Toolkit'], ['education','Education'], ['contact','Contact']
+  ];
+
+  function update(){
+    var h = document.documentElement,
+        max = (h.scrollHeight - h.clientHeight) || 1,
+        p = Math.min(1, Math.max(0, h.scrollTop / max));
+
+    mask.style.top = (p * 100) + '%';
+    var y = window.innerHeight * 0.11 + p * window.innerHeight * 0.78;
+    tick.style.top = y + 'px';
+    label.style.top = y + 'px';
+
+    nav.classList.toggle('stuck', h.scrollTop > 40);
+
+    var mid = h.scrollTop + h.clientHeight * 0.35, current = names[0][1];
+    for (var i = 0; i < names.length; i++){
+      var el = document.getElementById(names[i][0]);
+      if (el && el.offsetTop <= mid) current = names[i][1];
+    }
+    if (label.textContent !== current) label.textContent = current;
+  }
+
+  var queued = false;
+  window.addEventListener('scroll', function(){
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function(){ update(); queued = false; });
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+</body>
+</html>
